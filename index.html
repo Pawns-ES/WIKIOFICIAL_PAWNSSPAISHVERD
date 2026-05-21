@@ -1,0 +1,901 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pawns Spanish</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#050505;
+--card:rgba(255,255,255,.035);
+--border:rgba(255,255,255,.08);
+--gold:#d4af37;
+--text:#ffffff;
+--muted:#9ca3af;
+--shadow:0 0 40px rgba(0,0,0,.25);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--bg);
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.background{
+position:fixed;
+inset:0;
+
+background:
+radial-gradient(circle at top left, rgba(212,175,55,.10), transparent 25%),
+radial-gradient(circle at bottom right, rgba(212,175,55,.07), transparent 25%),
+linear-gradient(to bottom,#050505,#080808);
+
+z-index:-2;
+}
+
+.noise{
+position:fixed;
+inset:0;
+opacity:.04;
+background-image:url("https://grainy-gradients.vercel.app/noise.svg");
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:22px 7%;
+
+background:rgba(10,10,10,.55);
+
+backdrop-filter:blur(20px);
+
+border-bottom:1px solid var(--border);
+
+z-index:999;
+}
+
+.logo{
+font-size:1rem;
+font-weight:800;
+letter-spacing:4px;
+color:var(--gold);
+}
+
+.links{
+display:flex;
+gap:32px;
+}
+
+.links a{
+text-decoration:none;
+color:#d1d5db;
+font-size:.95rem;
+transition:.3s;
+}
+
+.links a:hover{
+color:white;
+}
+
+/* HERO */
+
+.hero{
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:130px 7%;
+}
+
+.hero-box{
+
+width:100%;
+max-width:1400px;
+
+padding:90px;
+
+border-radius:38px;
+
+background:var(--card);
+
+border:1px solid var(--border);
+
+backdrop-filter:blur(28px);
+
+position:relative;
+
+overflow:hidden;
+
+box-shadow:var(--shadow);
+}
+
+.hero-box::before{
+
+content:"";
+
+position:absolute;
+
+width:600px;
+height:600px;
+
+top:-320px;
+right:-320px;
+
+background:rgba(212,175,55,.08);
+
+border-radius:50%;
+
+filter:blur(60px);
+}
+
+.badge{
+
+display:inline-flex;
+
+padding:10px 18px;
+
+border-radius:999px;
+
+background:rgba(255,255,255,.03);
+
+border:1px solid var(--border);
+
+color:var(--gold);
+
+font-size:.9rem;
+
+margin-bottom:30px;
+}
+
+.hero h1{
+
+font-size:6rem;
+font-weight:900;
+line-height:.95;
+max-width:800px;
+}
+
+.hero p{
+
+margin-top:35px;
+
+max-width:720px;
+
+line-height:2;
+
+font-size:1.1rem;
+
+color:var(--muted);
+}
+
+.buttons{
+
+display:flex;
+gap:18px;
+
+margin-top:45px;
+
+flex-wrap:wrap;
+}
+
+.btn{
+
+padding:16px 30px;
+
+border-radius:18px;
+
+text-decoration:none;
+
+font-weight:700;
+
+transition:.3s;
+}
+
+.primary{
+
+background:var(--gold);
+
+color:black;
+}
+
+.secondary{
+
+background:rgba(255,255,255,.03);
+
+border:1px solid var(--border);
+
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+}
+
+/* SECTION */
+
+.section{
+padding:0 7% 100px;
+}
+
+.section-box{
+max-width:1400px;
+margin:auto;
+}
+
+.section-title{
+
+font-size:2.4rem;
+
+margin-bottom:40px;
+
+font-weight:800;
+}
+
+/* GRID */
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:24px;
+}
+
+/* CARD */
+
+.card{
+
+background:var(--card);
+
+border:1px solid var(--border);
+
+border-radius:30px;
+
+padding:34px;
+
+backdrop-filter:blur(22px);
+
+transition:.35s;
+
+box-shadow:var(--shadow);
+}
+
+.card:hover{
+
+transform:translateY(-7px);
+
+border-color:rgba(212,175,55,.25);
+}
+
+.card h3{
+
+font-size:1.15rem;
+
+margin-bottom:18px;
+
+color:var(--gold);
+}
+
+.card p{
+
+line-height:2;
+
+color:var(--muted);
+}
+
+/* STATS */
+
+.stats{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+gap:24px;
+}
+
+.stat{
+
+background:var(--card);
+
+border:1px solid var(--border);
+
+border-radius:30px;
+
+padding:40px;
+
+backdrop-filter:blur(22px);
+
+text-align:center;
+
+box-shadow:var(--shadow);
+}
+
+.stat h2{
+
+font-size:3rem;
+
+color:var(--gold);
+
+margin-bottom:10px;
+}
+
+.stat span{
+
+color:var(--muted);
+font-size:1rem;
+}
+
+/* TIMELINE */
+
+.timeline{
+
+display:flex;
+flex-direction:column;
+gap:22px;
+}
+
+.timeline-item{
+
+background:var(--card);
+
+border:1px solid var(--border);
+
+padding:32px;
+
+border-radius:28px;
+
+backdrop-filter:blur(22px);
+
+box-shadow:var(--shadow);
+
+transition:.3s;
+}
+
+.timeline-item:hover{
+border-color:rgba(212,175,55,.25);
+}
+
+.timeline-item h3{
+
+color:var(--gold);
+
+margin-bottom:12px;
+}
+
+/* STAFF */
+
+.staff{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:24px;
+}
+
+.staff-card{
+
+background:var(--card);
+
+border:1px solid var(--border);
+
+border-radius:28px;
+
+padding:35px;
+
+text-align:center;
+
+backdrop-filter:blur(22px);
+
+transition:.3s;
+}
+
+.staff-card:hover{
+transform:translateY(-6px);
+border-color:rgba(212,175,55,.25);
+}
+
+.avatar{
+
+width:90px;
+height:90px;
+
+border-radius:50%;
+
+margin:auto auto 20px;
+
+background:linear-gradient(135deg,#d4af37,#6b4e16);
+}
+
+/* FAQ */
+
+.faq{
+
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.faq-item{
+
+background:var(--card);
+
+border:1px solid var(--border);
+
+padding:28px;
+
+border-radius:24px;
+
+backdrop-filter:blur(20px);
+}
+
+.faq-item h3{
+
+color:var(--gold);
+
+margin-bottom:12px;
+}
+
+/* FOOTER */
+
+footer{
+
+padding:60px;
+
+text-align:center;
+
+color:#6b7280;
+
+border-top:1px solid var(--border);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.hero-box{
+padding:50px;
+}
+
+.hero h1{
+font-size:3.5rem;
+}
+
+.links{
+display:none;
+}
+
+.buttons{
+flex-direction:column;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="noise"></div>
+
+<nav>
+
+<div class="logo">
+♟ PAWNS SPANISH
+</div>
+
+<div class="links">
+
+<a href="#about">Acerca</a>
+<a href="#stats">Stats</a>
+<a href="#rules">Reglas</a>
+<a href="#events">Eventos</a>
+<a href="#staff">Staff</a>
+<a href="#faq">FAQ</a>
+
+<a href="https://www.chess.com/club/pawns-spanish" target="_blank">
+Club
+</a>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-box">
+
+<div class="badge">
+PREMIUM CHESS COMMUNITY
+</div>
+
+<h1>
+Pawns<br>Spanish
+</h1>
+
+<p>
+Una comunidad premium enfocada en torneos,
+competitividad, eventos y crecimiento dentro
+de Chess.com. Nuestro objetivo es construir
+un espacio organizado, activo y profesional
+para jugadores apasionados por el ajedrez.
+</p>
+
+<div class="buttons">
+
+<a class="btn primary"
+href="https://www.chess.com/club/pawns-spanish"
+target="_blank">
+Entrar al Club
+</a>
+
+<a class="btn secondary"
+href="#about">
+Explorar Wiki
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="section" id="stats">
+
+<div class="section-box">
+
+<h2 class="section-title">
+Estadísticas
+</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h2>50+</h2>
+<span>Miembros</span>
+</div>
+
+<div class="stat">
+<h2>20+</h2>
+<span>Torneos</span>
+</div>
+
+<div class="stat">
+<h2>24/7</h2>
+<span>Actividad</span>
+</div>
+
+<div class="stat">
+<h2>2026</h2>
+<span>Fundación</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+<div class="section-box">
+
+<h2 class="section-title">
+Acerca del Club
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>♟️ Nuestra Comunidad</h3>
+
+<p>
+Pawns Spanish es un club creado para reunir
+a jugadores apasionados por el ajedrez.
+Buscamos construir una comunidad activa,
+organizada y competitiva dentro de Chess.com.
+Nuestro objetivo es que todos los miembros
+puedan mejorar y sentirse parte del proyecto.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🏆 Actividades y Eventos</h3>
+
+<p>
+Dentro del club organizamos torneos,
+actividades especiales y dinámicas constantes.
+Queremos mantener una comunidad viva,
+activa y competitiva para todos los jugadores.
+También promovemos la convivencia y el respeto.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📈 Futuro del Proyecto</h3>
+
+<p>
+Pawns Spanish continúa creciendo gracias
+al apoyo de todos sus miembros.
+Nuestra meta es convertirnos en una comunidad
+reconocida por su organización y actividad.
+Seguiremos mejorando constantemente.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- REGLAS -->
+
+<section class="section" id="rules">
+
+<div class="section-box">
+
+<h2 class="section-title">
+Reglas del Club
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>✅ Respeto</h3>
+
+<p>
+Respeta a todos los miembros y evita
+conflictos o comportamientos tóxicos.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🚫 Spam</h3>
+
+<p>
+No se permite spam, flood ni promoción
+externa sin autorización.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>♟️ Fair Play</h3>
+
+<p>
+El juego limpio es obligatorio dentro
+de torneos y actividades.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EVENTOS -->
+
+<section class="section" id="events">
+
+<div class="section-box">
+
+<h2 class="section-title">
+Eventos y Actividades
+</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<h3>🏆 Torneos Rápidos</h3>
+
+<p>
+Eventos competitivos organizados
+regularmente para toda la comunidad.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>⚡ Arenas y Bullet</h3>
+
+<p>
+Competiciones dinámicas enfocadas
+en ajedrez rápido y bullet.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>👑 Eventos Especiales</h3>
+
+<p>
+Actividades exclusivas y futuras
+colaboraciones con otros clubes.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STAFF -->
+
+<section class="section" id="staff">
+
+<div class="section-box">
+
+<h2 class="section-title">
+Staff y Administración
+</h2>
+
+<div class="staff">
+
+<div class="staff-card">
+
+<div class="avatar"></div>
+
+<h3>Owner</h3>
+
+<p>
+Fundador y encargado principal
+de Pawns Spanish.
+</p>
+
+</div>
+
+<div class="staff-card">
+
+<div class="avatar"></div>
+
+<h3>Admins</h3>
+
+<p>
+Encargados de moderación,
+eventos y organización.
+</p>
+
+</div>
+
+<div class="staff-card">
+
+<div class="avatar"></div>
+
+<h3>Moderadores</h3>
+
+<p>
+Mantienen el orden y ayudan
+a la comunidad diariamente.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="section" id="faq">
+
+<div class="section-box">
+
+<h2 class="section-title">
+FAQ
+</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+
+<h3>¿Cómo puedo unirme?</h3>
+
+<p>
+Puedes entrar directamente desde el enlace
+oficial del club en Chess.com.
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>¿Hay requisitos?</h3>
+
+<p>
+No, cualquier jugador puede unirse
+y participar en la comunidad.
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>¿Cómo participar en torneos?</h3>
+
+<p>
+Los eventos se anuncian dentro del club
+y en futuras plataformas oficiales.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+PAWNS SPANISH © 2026
+
+</footer>
+
+</body>
+</html>
+```
